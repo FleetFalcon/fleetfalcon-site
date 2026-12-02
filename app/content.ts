@@ -142,8 +142,8 @@ export const features: Feature[] = [
   {
     name: "DocPulse",
     icon: Activity,
-    shot: "/screenshots/driver-profile.png",
-    alt: "FleetFalcon DocPulse driver profile showing tracked licenses, medical card, and MVR with expiry dates",
+    shot: "/screenshots/driver-file.png",
+    alt: "A driver's file in FleetFalcon: the CDL read off the licence, the file marked complete, and each credential — application, references, MVRs, medical card — with its filed or expiry date",
     intro:
       "One system tracks, renews, requests and verifies thousands of driver and fleet documents — no bloated compliance team, no wild spreadsheets.",
     points: [
@@ -167,8 +167,8 @@ export const features: Feature[] = [
   {
     name: "Rapid Onboarding",
     icon: Zap,
-    shot: "/screenshots/onboarding-events.png",
-    alt: "FleetFalcon Rapid Onboarding timeline of driver onboarding events and completed signatures",
+    shot: "/screenshots/hiring.png",
+    alt: "FleetFalcon's Hiring screen: invite a driver to apply by email or text, pick the job and whether it needs a CDL, and open the application they fill in themselves",
     intro:
       "Onboarding a driver takes 11 signatures. FleetFalcon replaces that with one link and three clicks — a full, verified, audit-ready package in minutes instead of days.",
     points: [
@@ -192,8 +192,8 @@ export const features: Feature[] = [
   {
     name: "Violation Radar",
     icon: AlertTriangle,
-    shot: "/screenshots/roadside-cropped.png",
-    alt: "FleetFalcon Violation Radar parsing a CVSA roadside inspection report and extracting violations",
+    shot: "/screenshots/events-inspections.png",
+    alt: "FleetFalcon Events: roadside inspections, each tied to its driver and unit, with the inspection level, violations written, location, and the follow-up still owed",
     intro:
       "Roadside inspections flow in automatically — Violation Radar pulls every inspection result straight into your Events section, ties each violation to the right driver or unit, and flags OOS before it drags your CSA. Still get a paper CVSA report? Snap a photo and AI scans that too. Available inside your plan — or as a standalone product.",
     points: [
@@ -205,7 +205,7 @@ export const features: Feature[] = [
       {
         icon: FileText,
         title: "Proof of repair & authority notice",
-        body: "Where required, FleetFalcon drafts the proof-of-repair communication and submits it to the government for you.",
+        body: "Where violations need certifying as corrected, FleetFalcon tracks it on the inspection until the report is returned.",
       },
       {
         icon: ShieldCheck,

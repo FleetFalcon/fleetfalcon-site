@@ -101,8 +101,8 @@ export default function GreenScorePostPage() {
           <span className="text-eyebrow text-foreground-faint">· {post.readingTime}</span>
         </div>
 
-        <PostHeader image="/screenshots/violation-radar-pulse.png"
-                    alt="Violation Radar's feed, ranking a fleet's violations by severity rather than by date" />
+        <PostHeader image="/screenshots/csa-review.png"
+                    alt="FleetFalcon's CSA review of a demo carrier: what the public record says, ranked by what matters, with Unsafe Driving over its intervention threshold" />
 
         {/* Lead answer (AEO) */}
         <div className="mt-10 rounded-lg border-l-4 border-accent bg-surface-2 p-5">

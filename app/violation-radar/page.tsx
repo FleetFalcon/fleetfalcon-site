@@ -83,9 +83,8 @@ export default function ViolationRadarPage() {
       </section>
 
       {/* 1.5 — THE PRODUCT ITSELF ------------------------------------------
-          Carrier name and USDOT are anonymised in this capture ("Northstar Carriers",
-          masked DOT). The demo this was shot from is seeded off one real carrier's FMCSA
-          export, and its identity has no business on a public marketing page. */}
+          Captured from Larkspur Ridge Freight Co., FleetFalcon's demo carrier on prod
+          (SCRUM-745): fictional drivers and units, no real carrier's identity. */}
       <section className="border-b border-border bg-surface-2">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
           <h2 className="mx-auto max-w-2xl text-center font-display text-3xl leading-tight tracking-tight sm:mx-0 sm:text-left sm:text-4xl">
@@ -93,13 +92,13 @@ export default function ViolationRadarPage() {
           </h2>
           <p className="measure mx-auto mt-4 text-center text-lg leading-relaxed text-foreground-muted sm:mx-0 sm:text-left">
             Severity first, not newest first. The driver who should not be in a truck sits at the
-            top; the paperwork waits its turn. Each row says what it costs you in CSA points and
-            what to do about it.
+            top; the paperwork waits its turn. Each driver shows what put them there and the
+            suggested next step.
           </p>
           <div className="mt-8">
             <Shot
-              src="/screenshots/violation-radar-pulse.png"
-              alt="Violation Radar's Pulse feed: critical items first — two out-of-service defects on one unit, a licence-restriction violation, a driver operating without a valid CDL — each with its CSA point cost and a one-click corrective action"
+              src="/screenshots/driver-safety-tickets.png"
+              alt="FleetFalcon Driver safety for a demo carrier: drivers over your lines ranked first, each with the inspections, tickets and telematics events behind their score and the suggested next step"
             />
           </div>
         </div>
