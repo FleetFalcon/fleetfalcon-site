@@ -66,8 +66,8 @@ export default function Home() {
               CTAs AND left text, which is the one combination none of them use. */}
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center sm:justify-start sm:text-left">
             {[
-              ["100+", "fleets"],
-              ["2,000+", "drivers onboarded"],
+              ["150+", "fleets"],
+              ["5,000+", "drivers onboarded"],
               ["7", "compliance frameworks covered"],
             ].map(([n, l]) => (
               <div key={l} className="flex items-baseline gap-1.5">
@@ -131,7 +131,7 @@ export default function Home() {
                 priority
               />
               <div className="lift absolute -bottom-5 left-1/2 -translate-x-1/2 rounded-xl bg-accent-strong px-5 py-4 text-center text-accent-foreground shadow-xl sm:-left-5 sm:translate-x-0 sm:text-left">
-                <p className="text-data font-mono text-3xl font-bold leading-none">2,000+</p>
+                <p className="text-data font-mono text-3xl font-bold leading-none">5,000+</p>
                 <p className="mt-1.5 text-sm font-semibold leading-tight">
                   drivers onboarded
                   <br />&amp; audit-ready
