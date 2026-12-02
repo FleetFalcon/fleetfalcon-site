@@ -243,7 +243,7 @@ export const features: Feature[] = [
     name: "Citation Watch",
     icon: Ticket,
     shot: "/screenshots/driver-safety-tickets.png",
-    alt: "FleetFalcon driver safety ranking showing tickets and violations counted against each driver"
+    alt: "FleetFalcon driver safety ranking showing tickets and violations counted against each driver",
     intro:
       "Fleets get a lot of tickets. FleetFalcon puts every one on the right driver's record, so nothing slips through and patterns show up early.",
     points: [
