@@ -126,8 +126,8 @@ export default function Home() {
                 (whileInView can fail to fire for content already in view at mount). */}
             <div className="relative">
               <Shot
-                src="/screenshots/dash.png"
-                alt="FleetFalcon compliance dashboard showing driver and vehicle status, expiring documents, and open work items"
+                src="/screenshots/today.png"
+                alt="FleetFalcon's Today screen for a demo carrier: six things keeping drivers or trucks off the road, then what needs you, most urgent first — an expired annual inspection, an unrepaired defect, a medical card to request"
                 priority
               />
               <div className="lift absolute -bottom-5 left-1/2 -translate-x-1/2 rounded-xl bg-accent-strong px-5 py-4 text-center text-accent-foreground shadow-xl sm:-left-5 sm:translate-x-0 sm:text-left">

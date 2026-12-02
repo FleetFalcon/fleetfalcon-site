@@ -53,7 +53,7 @@ export function VideoModal() {
             {/* PLACEHOLDER: real product walkthrough video. No src yet — poster only. */}
             <video
               controls
-              poster="/screenshots/dash.png"
+              poster="/screenshots/today.png"
               className="aspect-video w-full bg-black"
               aria-label="FleetFalcon 90-second product walkthrough (coming soon)"
             >
