@@ -68,7 +68,7 @@ export default function Home() {
             {[
               ["150+", "fleets"],
               ["5,000+", "drivers onboarded"],
-              ["7", "compliance frameworks covered"],
+              ["US & Canada", "regulations covered"],
             ].map(([n, l]) => (
               <div key={l} className="flex items-baseline gap-1.5">
                 <span className="text-data font-mono text-lg font-semibold text-accent">{n}</span>
