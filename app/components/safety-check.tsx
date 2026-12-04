@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { registerUrl } from "../signup";
+import { track } from "@vercel/analytics";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -123,6 +124,30 @@ function topRisks(r: Result): Risk[] {
   return out.slice(0, 3);
 }
 
+/**
+ * SCRUM-676: the lookup's query. Besides the number, where the box is (`page`), the site that sent the
+ * visitor (`ref`, its host only) and this page's UTM tokens, so the server can record the check as a
+ * lead. No email, name or full URL is ever added.
+ */
+function lookupQuery(dot: string): string {
+  const q = new URLSearchParams({ dot });
+  try {
+    q.set("page", window.location.pathname);
+    if (document.referrer) {
+      const r = new URL(document.referrer);
+      if (r.host !== window.location.host) q.set("ref", r.host);
+    }
+    const here = new URLSearchParams(window.location.search);
+    for (const k of ["utm_source", "utm_medium", "utm_campaign"]) {
+      const v = here.get(k)?.trim();
+      if (v && /^[A-Za-z0-9._\- +]{1,100}$/.test(v)) q.set(k, v);
+    }
+  } catch {
+    /* the number alone */
+  }
+  return q.toString();
+}
+
 // Real FMCSA pull via /api/safety-check (public SAFER + SMS BASIC + violation open data, no key).
 export function SafetyCheck() {
   const [value, setValue] = useState("");
@@ -143,7 +168,7 @@ export function SafetyCheck() {
     setError(null);
     setResult(null);
     try {
-      const res = await fetch(`/api/safety-check?dot=${cleaned}`);
+      const res = await fetch(`/api/safety-check?${lookupQuery(cleaned)}`);
       const data: Result = await res.json();
       if (!res.ok || data.error) {
         setError(data.error || "Lookup failed — try again.");
@@ -151,6 +176,7 @@ export function SafetyCheck() {
         setError(`No carrier found for ${cleaned}. Double-check the USDOT or MC number.`);
       } else {
         setResult(data);
+        track("DOT check", { source: "site", rendered: true });
       }
     } catch {
       setError("Couldn't reach FMCSA just now — try again in a moment.");
