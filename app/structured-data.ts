@@ -70,7 +70,7 @@ export const softwareApplicationSchema = {
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
       url: `${BASE_URL}/pricing`,
-      description: `${t.trucks} · flat monthly · 1 month free trial`,
+      description: `${t.drivers} · flat monthly · 1 month free trial`,
     })),
   featureList: [
     "Driver Qualification (DQ) file management for CDL and non-CDL drivers",
