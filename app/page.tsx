@@ -361,10 +361,10 @@ export default function Home() {
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <h2 className="text-center font-display text-3xl leading-tight sm:text-left sm:text-4xl">
-                Flat monthly. No per-driver math.
+                Flat monthly, by active drivers.
               </h2>
               <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-foreground-muted">
-                Pick the tier that fits your truck count. Every self-serve plan starts with a free
+                Pick the tier that fits your active drivers. Every self-serve plan starts with a free
                 month.
               </p>
             </div>

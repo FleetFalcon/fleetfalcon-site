@@ -16,7 +16,7 @@ export function BlogCta() {
     <section className="mt-14 rounded-lg border border-border bg-surface-2 p-6 text-center sm:mt-16 sm:p-8">
       <h2 className="font-display text-2xl font-semibold tracking-tight">See it on your own fleet</h2>
       <p className="measure mx-auto mt-3 text-[15px] leading-relaxed text-foreground-muted">
-        Flat monthly, by fleet size — <span className="font-semibold text-foreground">$99</span> (1–10 trucks),{" "}
+        Flat monthly, by fleet size — <span className="font-semibold text-foreground">$99</span> (1–10 drivers),{" "}
         <span className="font-semibold text-foreground">$249</span> (11–25),{" "}
         <span className="font-semibold text-foreground">$449</span> (26–50),{" "}
         <span className="font-semibold text-foreground">$849</span> (51–100). Every feature on every plan,

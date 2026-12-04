@@ -34,7 +34,7 @@ export function PricingTiers() {
                 </span>
               )}
             </div>
-            <p className="mt-1 text-sm font-semibold text-foreground-muted">{t.trucks}</p>
+            <p className="mt-1 text-sm font-semibold text-foreground-muted">{t.drivers}</p>
 
             <div className="mt-4 flex items-baseline gap-1">
               <span className="text-data font-display text-4xl">{t.price}</span>
@@ -68,13 +68,13 @@ export function PricingTiers() {
         ))}
       </div>
 
-      {/* Every plan includes the ENTIRE platform — the tiers differ only by truck count. */}
+      {/* Every plan includes the ENTIRE platform — the tiers differ only by active drivers. */}
       <Reveal className="rounded-xl border border-border bg-surface-2 p-6 sm:p-8">
         <p className="font-display text-xl">
           Every plan includes <span className="text-accent">everything</span>.
         </p>
         <p className="mt-1 text-sm text-foreground-muted">
-          No feature gates. You pick the tier by how many trucks you run — not by which tools you need.
+          No feature gates. You pick the tier by how many drivers you run — not by which tools you need.
         </p>
         <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
           {includedInEveryPlan.map((f) => (

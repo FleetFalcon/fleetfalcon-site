@@ -6,7 +6,7 @@ import { PricingTiers } from "../components/pricing-tiers";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Flat monthly FleetFalcon pricing by fleet size — from $99/mo for 1–10 trucks. Every self-serve plan starts with a free month. No per-driver, per-seat math.",
+    "Flat monthly FleetFalcon pricing by active drivers — from $99/mo for 1–10 drivers. Every self-serve plan starts with a free month. Trucks and ELD units never change the price.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -24,11 +24,13 @@ export default function PricingPage() {
             </span>
           </div>
           <h1 className="font-display mt-6 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-            Flat monthly pricing. No per-driver math.
+            Flat monthly pricing, by active drivers.
           </h1>
           <p className="measure mt-5 text-lg leading-relaxed text-foreground-muted">
-            One price per tier, chosen by how many trucks you run. Start any self-serve plan with a
-            free month — we&apos;ll recommend the tier that matches your fleet. Over 100 trucks, a
+            One price per tier, chosen by how many active drivers you have: drivers on the road, not
+            applicants, drivers still qualifying or people who left. Trucks, trailers and ELD units never
+            change the price. Start any self-serve plan with a free month — we&apos;ll pre-select the
+            tier from your FMCSA record and you confirm it. Over 100 drivers, a
             multi-carrier consortium, or a safety consultant carrying a book of clients? Enterprise
             is quoted per deal.
           </p>
@@ -39,7 +41,7 @@ export default function PricingPage() {
 
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
             {[
-              "Flat monthly — not per driver, no per-seat math",
+              "Flat monthly per tier — no per-seat math",
               "1 month free on every self-serve plan",
               "Cancel anytime",
             ].map((p) => (
