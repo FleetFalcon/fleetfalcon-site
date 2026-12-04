@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { leadFor, recordDotCheck } from "./lead";
 
 /**
  * Free safety check — a REAL pull of FMCSA's public open data (no API key required).
@@ -181,10 +182,16 @@ export async function GET(req: Request) {
     if (census.length === 0) {
       census = await soda(`${CENSUS}?$where=docket1prefix='MC' AND docket1='${digits}'&$limit=1`);
     }
-    if (census.length === 0) return NextResponse.json({ found: false });
+    if (census.length === 0) {
+      // SCRUM-676: still a lead to list (a typo or an unknown number); the API makes no company for it.
+      after(() => recordDotCheck(req, leadFor(req, digits, false)));
+      return NextResponse.json({ found: false });
+    }
 
     const c = census[0];
     const dot = String(c.dot_number);
+    // SCRUM-676: the number FMCSA answered for (the box also takes an MC number), shown to the visitor.
+    after(() => recordDotCheck(req, leadFor(req, dot, true)));
 
     // 24-month cutoff (YYYYMMDD, matching the crash file's string dates).
     const since = new Date();
@@ -306,6 +313,8 @@ export async function GET(req: Request) {
       },
     });
   } catch {
+    // SCRUM-676: FMCSA did not answer, so nothing was shown; the API reads the census again later.
+    after(() => recordDotCheck(req, leadFor(req, digits, false)));
     return NextResponse.json(
       { found: false, error: "FMCSA lookup is temporarily unavailable — try again in a moment." },
       { status: 502 }
