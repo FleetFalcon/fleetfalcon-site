@@ -22,7 +22,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="November 16, 2026"
+      updated="December 6, 2026"
       intro={
         <>
           FleetFalcon Corp (&quot;FleetFalcon&quot;, &quot;we&quot;, &quot;our&quot;, or
