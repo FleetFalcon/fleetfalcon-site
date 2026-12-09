@@ -215,8 +215,8 @@ export default function ComparisonPostPage() {
               Where FleetFalcon wins is breadth plus modernity: one all-in-one, AI-driven compliance
               system that covers documents, DQ files, onboarding, roadside inspections, incidents and
               citations together — with a modern self-serve experience, flat transparent pricing from{" "}
-              <strong className="font-semibold text-foreground">$99/month</strong> (not per-driver,
-              not quote-only), and a free month to try it on your own fleet&apos;s data. For a small
+              <strong className="font-semibold text-foreground">$99/month</strong> (one flat price per
+              tier of active drivers, not quote-only), and a free month to try it on your own fleet&apos;s data. For a small
               or mid-size carrier that wants its whole compliance program in one place without an
               enterprise rollout, that combination is hard to match.
             </p>

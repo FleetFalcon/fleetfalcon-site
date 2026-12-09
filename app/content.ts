@@ -312,13 +312,15 @@ export const stakes: Stake[] = [
 ];
 
 /* ---------------------------------------------------------------------------
- * Pricing — REAL model. Flat monthly per tier, tier chosen by fleet size.
+ * Pricing — REAL model. Flat monthly per tier, tier chosen by active drivers (SCRUM-796).
+ * An active driver is one whose status is Driving; applicants, drivers still qualifying and people
+ * who left don't count, and trucks/trailers/ELD units never affect the price.
  * Ground truth: backend/Services/Stripe/SubscriptionPlanCatalog.cs
  * ------------------------------------------------------------------------- */
 export type PricingTier = {
   code: string; // Stripe:Plans:{code}
   name: string;
-  trucks: string;
+  drivers: string;
   price: string;
   priceNum?: number;
   selfServe: boolean;
@@ -327,17 +329,17 @@ export type PricingTier = {
 };
 
 // Flat monthly price per tier — the ONLY thing that changes between tiers is fleet size
-// (truck count). Every plan includes the entire platform (see `includedInEveryPlan`).
+// (active drivers). Every plan includes the entire platform (see `includedInEveryPlan`).
 export const pricingTiers: PricingTier[] = [
-  { code: "Starter", name: "Starter", trucks: "1–10 trucks", price: "$99", priceNum: 99, selfServe: true, blurb: "Owner-operators & small fleets." },
-  { code: "Growth", name: "Growth", trucks: "11–25 trucks", price: "$249", priceNum: 249, selfServe: true, featured: true, blurb: "Growing fleets." },
-  { code: "Professional", name: "Professional", trucks: "26–50 trucks", price: "$449", priceNum: 449, selfServe: true, blurb: "Established mid-size fleets." },
-  { code: "Fleet", name: "Fleet", trucks: "51–100 trucks", price: "$849", priceNum: 849, selfServe: true, blurb: "Large fleets." },
-  { code: "Enterprise", name: "Enterprise", trucks: "101+ trucks", price: "Custom", selfServe: false, blurb: "The largest fleets, multi-entity carriers, consortiums & safety consultants." },
+  { code: "Starter", name: "Starter", drivers: "1–10 drivers", price: "$99", priceNum: 99, selfServe: true, blurb: "Owner-operators & small fleets." },
+  { code: "Growth", name: "Growth", drivers: "11–25 drivers", price: "$249", priceNum: 249, selfServe: true, featured: true, blurb: "Growing fleets." },
+  { code: "Professional", name: "Professional", drivers: "26–50 drivers", price: "$449", priceNum: 449, selfServe: true, blurb: "Established mid-size fleets." },
+  { code: "Fleet", name: "Fleet", drivers: "51–100 drivers", price: "$849", priceNum: 849, selfServe: true, blurb: "Large fleets." },
+  { code: "Enterprise", name: "Enterprise", drivers: "101+ drivers", price: "Custom", selfServe: false, blurb: "The largest fleets, multi-entity carriers, consortiums & safety consultants." },
 ];
 
 // Identical on EVERY plan, Starter through Enterprise. You don't lose features by paying less —
-// you just pick the tier that matches your truck count.
+// you just pick the tier that matches your active drivers.
 export const includedInEveryPlan: string[] = [
   "DocPulse — document & credential expiry tracking",
   "Driver Qualification (DQ) files — §391",
