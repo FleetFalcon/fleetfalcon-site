@@ -12,7 +12,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms and Conditions"
-      updated="November 14, 2026"
+      updated="December 15, 2026"
       intro={
         <>
           These Terms and Conditions (&quot;Terms&quot;) govern access to and use of the website at
@@ -310,12 +310,9 @@ export default function TermsPage() {
 
       <LegalSection heading="22. Governing Law, Venue & Dispute Resolution">
         <p>
-          These Terms are governed by the laws of{" "}
-          <strong className="font-semibold text-foreground">
-            [Governing-law state — confirm with counsel]
-          </strong>
-          , without regard to its conflict-of-laws rules. The parties submit to the exclusive jurisdiction
-          and venue of the state and federal courts located in that state for any dispute arising out of
+          These Terms are governed by the laws of the State of New York, without regard to its
+          conflict-of-laws rules. The parties submit to the exclusive jurisdiction and venue of the state
+          and federal courts located in New York County, New York, for any dispute arising out of
           or related to these Terms, except that either party may seek injunctive relief in any court of
           competent jurisdiction. The parties will attempt in good faith to resolve any dispute informally
           before initiating proceedings.
