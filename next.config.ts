@@ -6,6 +6,17 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   async redirects() {
     return [
+      // joinfleetfalcon.com (apex and www) is a campaign domain. Vercel connects it to this
+      // project and this rule sends every request to the live site tagged, so Web Analytics
+      // shows how many people came through it (UTM Parameters → utm_source=joinfleetfalcon).
+      // The path is kept; any query the visitor brought is carried over by Next.
+      ...["joinfleetfalcon.com", "www.joinfleetfalcon.com"].map((host) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: host }],
+        destination: "https://www.fleetfalcon.io/:path*?utm_source=joinfleetfalcon&utm_medium=domain",
+        permanent: true,
+      })),
+
       // "Book a demo" everywhere points at /demo; send it straight to the booking calendar
       // (same destination the live lp-fleetfalcon site uses).
       {
