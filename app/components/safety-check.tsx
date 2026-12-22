@@ -5,11 +5,11 @@ import { track } from "@vercel/analytics";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Search, ArrowRight, Loader2 } from "lucide-react";
 import type { CsaCard, CsaOosCard, CsaSummary } from "../api/safety-check/summary-types";
+import { registerUrl } from "../signup";
 
 type Result = {
   found: boolean;
   summary?: CsaSummary;
-  reportLink?: string;
   error?: string;
 };
 
@@ -39,9 +39,10 @@ function lookupQuery(dot: string): string {
 
 /**
  * The free safety check (SCRUM-968): a small subset of FleetFalcon's CSA report, word for word and
- * number for number — the BASIC scorecard, the Estimated ISS and the out-of-service rates, then the
- * full report. Every string below comes from the report (via /api/safety-check); this component only
- * lays it out, in the report's order.
+ * number for number — the top three findings, the BASIC scorecard, the Estimated ISS and the
+ * out-of-service rates. Every string below comes from the report (via /api/safety-check); this
+ * component only lays it out, in the report's order. "Get your full report" is sign-up, not a link to
+ * the report itself (Val, 2026-12-22).
  */
 export function SafetyCheck() {
   const [value, setValue] = useState("");
@@ -137,7 +138,20 @@ export function SafetyCheck() {
                 {s.city ? ` · ${s.city}, ${s.state}` : ""}
               </p>
 
-              {/* The report's page 1: the scorecard, then the Estimated ISS beneath it. */}
+              {/* The report's page 1: its first three findings, the scorecard, then the Estimated ISS. */}
+              <Heading title={s.findingsHeading} note={s.findingsNote} />
+              <ol className="mt-2 flex flex-col gap-1.5" data-testid="findings">
+                {s.findings.map((f, n) => (
+                  <li key={f.headline} className="flex gap-2">
+                    <span className="text-data w-4 shrink-0 text-sm font-bold text-accent">{n + 1}</span>
+                    <div>
+                      <p className="text-sm font-semibold leading-snug text-foreground">{f.headline}</p>
+                      <p className="text-xs leading-snug text-foreground-muted">{f.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
               <Heading title="BASIC scorecard" note={s.scorecardNote} />
               {s.scorecardUnavailable ? (
                 <Unavailable lines={s.scorecardUnavailable} />
@@ -176,14 +190,17 @@ export function SafetyCheck() {
               )}
 
               <a
-                href={result?.reportLink || s.reportUrl}
-                target="_blank"
-                rel="noopener"
+                href={registerUrl("safety_check")}
                 className="lift mt-5 inline-flex items-center gap-1.5 rounded-lg bg-accent-strong px-5 py-3 text-sm font-bold text-accent-foreground shadow-sm hover:shadow-lg"
               >
-                See the full report
+                Get your full report
                 <ArrowRight className="h-4 w-4" />
               </a>
+
+              <p className="mt-4 text-xs leading-relaxed text-foreground-faint" data-testid="check-footer">
+                Percentiles and the ISS are our reproduction of FMCSA&apos;s method from its public data. FMCSA
+                shows its own scores only to the carrier. Data {s.dataAsOf}.
+              </p>
             </div>
           </motion.div>
         )}

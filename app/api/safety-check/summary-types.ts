@@ -37,7 +37,10 @@ export type CsaSummary = {
   scorecardUnavailable: [string, string] | null;
   oos: { note: string; cards: CsaOosCard[]; footnote: string } | null;
   oosUnavailable: [string, string] | null;
-  reportUrl: string;
+  findingsHeading: string;
+  findingsNote: string;
+  findings: { headline: string; detail: string }[];
+  dataAsOf: string;
   measuresAt: string | null;
   complete: boolean;
 };

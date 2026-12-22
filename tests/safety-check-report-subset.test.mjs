@@ -37,9 +37,16 @@ test("the box shows the report's own words and computes no figure", () => {
     "c.percentile", "c.peersLine", "c.measureLine", "c.withheld", "c.thresholdLine", "c.over", "c.estimateLine",
     "c.estimateNote", "s.iss.text", "s.iss.line", "s.iss.footnote", "s.iss.pending", "s.scorecardNote", "s.measuresNote",
     "c.rate", "c.inspectionsLine", "c.nationalLine", "s.oos?.note", "s.oos.footnote",
+    "s.findingsHeading", "s.findingsNote", "f.headline", "f.detail", "s.dataAsOf",
   ]) assert.ok(BOX.includes(field), `the box does not show ${field}`);
-  assert.match(BOX, /See the full report/);
-  assert.match(BOX, /reportLink/);
+});
+
+test("the button is sign-up, and nothing links to the partner-branded report", () => {
+  assert.match(BOX, /Get your full report/);
+  assert.match(BOX, /registerUrl\("safety_check"\)/);
+  for (const src of [BOX, ROUTE]) {
+    assert.doesNotMatch(src, /reportLink|reportUrl|csa\.fleetfalcon\.io\/report|\/report\//, "a link to the CSA report");
+  }
 });
 
 /** The CSA report's own list (tvc-report/lib/findings.ts BANNED), plus the site's rules. */

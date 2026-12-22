@@ -7,8 +7,8 @@ import type { CsaSummary } from "./summary-types";
  * (SCRUM-968).
  *
  * This route computes nothing. It asks the CSA report (csa.fleetfalcon.io, `GET /api/summary/<usdot>`)
- * for the summary it builds from the same functions the report page renders — the Estimated ISS, the
- * seven BASIC cards and the out-of-service rates — and passes it through. A prospect who runs the check
+ * for the summary it builds from the same functions the report page renders — the top three findings,
+ * the Estimated ISS, the seven BASIC cards and the out-of-service rates — and passes it through. A prospect who runs the check
  * here and then opens the report sees the same numbers in the same words, because there is one
  * calculation, not two.
  *
@@ -28,7 +28,7 @@ const SUMMARY_URL = (process.env.CSA_SUMMARY_URL || "https://csa.fleetfalcon.io/
 const SUMMARY_TIMEOUT_MS = 20_000;
 
 type SummaryAnswer =
-  | { kind: "ok"; summary: CsaSummary; reportLink: string }
+  | { kind: "ok"; summary: CsaSummary }
   | { kind: "not-found" }
   | { kind: "failed" };
 
@@ -41,9 +41,9 @@ async function summaryOf(dot: string): Promise<SummaryAnswer> {
   });
   if (res.status === 404) return { kind: "not-found" };
   if (!res.ok) return { kind: "failed" };
-  const body = (await res.json()) as { status: string; summary?: CsaSummary; reportLink?: string };
+  const body = (await res.json()) as { status: string; summary?: CsaSummary };
   if (body.status !== "ok" || !body.summary) return { kind: "failed" };
-  return { kind: "ok", summary: body.summary, reportLink: body.reportLink || body.summary.reportUrl };
+  return { kind: "ok", summary: body.summary };
 }
 
 /** The USDOT an MC docket number belongs to, or null. */
@@ -82,7 +82,7 @@ export async function GET(req: Request) {
     const dot = r.summary.usdot;
     // SCRUM-676: the number FMCSA answered for (the box also takes an MC number), shown to the visitor.
     after(() => recordDotCheck(req, leadFor(req, dot, true)));
-    return NextResponse.json({ found: true, summary: r.summary, reportLink: r.reportLink });
+    return NextResponse.json({ found: true, summary: r.summary });
   } catch {
     // SCRUM-676: nothing was shown; the API reads the census again later.
     after(() => recordDotCheck(req, leadFor(req, digits, false)));
