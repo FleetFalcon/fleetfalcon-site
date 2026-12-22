@@ -346,8 +346,8 @@ export default function Home() {
             See what a green score is hiding
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-foreground-muted">
-            Enter your USDOT or MC number — we&apos;ll surface the dangerous violations a clean BASIC
-            score can mask. No account needed.
+            Enter your USDOT or MC number for the BASIC scorecard, Estimated ISS and out-of-service
+            rates from our CSA report. No account needed.
           </p>
           <div className="mx-auto mt-8 max-w-xl text-left">
             <SafetyCheck />
